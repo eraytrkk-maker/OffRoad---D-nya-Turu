@@ -1,0 +1,1 @@
+V60 APK kaynak paketi. GitHub deposuna klasor yapisini koruyarak yukleyin. Actions > Android APK V60 > Run workflow. Basarili derlemede APK Actions artifact olarak iner. Debug APK test icindir, Play Store yayini icin imzali release gerekir.

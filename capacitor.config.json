@@ -1,0 +1,8 @@
+{
+  "appId": "com.offroad.dunyaturu",
+  "appName": "OFFROAD Dünya Turu",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

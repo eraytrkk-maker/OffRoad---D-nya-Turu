@@ -24,7 +24,7 @@ jobs:
       - name: Prepare game
         run: |
           mkdir -p www
-          GAME=$(find . -maxdepth 1 -name 'OFFROAD_DUNYA_TURU_V55*.html' -print -quit)
+          GAME=$(find . -maxdepth 1 -name 'OFFROAD_DUNYA_TURU_V61*.html' -print -quit)
           test -n "$GAME"
           cp "$GAME" www/index.html
           npm init -y

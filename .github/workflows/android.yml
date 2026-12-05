@@ -1,5 +1,5 @@
 
-name: OFFROAD V80 TEST APK Build
+name: OFFROAD V89 APK Build
 
 on:
   workflow_dispatch:
@@ -25,15 +25,16 @@ jobs:
       - name: Prepare game
         run: |
           mkdir -p www
-          test -f OFFROAD_V80_TEST.html
-          cp OFFROAD_V80_TEST.html www/index.html
+          test -f OFFROAD_V89_REKLAM.html
+          cp OFFROAD_V89_REKLAM.html www/index.html
           npm init -y
-          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
-          npx cap init "OFFROAD V80 TEST" "com.ensaroglu.offroad.test" --web-dir www
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor-community/admob@7
+          rm -f capacitor.config.json capacitor.config.ts capacitor.config.js
+          npx cap init "OFFROAD DÜNYA TURU" "com.ensaroglu.offroad" --web-dir www
           npx cap add android
           npx cap sync android
 
-      - name: Set landscape and icon
+      - name: Set landscape icon and AdMob
         run: |
           python -m pip install Pillow
           python <<'PY'
@@ -52,6 +53,11 @@ jobs:
 
           app.set("{" + ns + "}icon", "@mipmap/offroad_icon")
           app.set("{" + ns + "}roundIcon", "@mipmap/offroad_icon")
+
+          meta = ET.SubElement(app, "meta-data")
+          meta.set("{" + ns + "}name", "com.google.android.gms.ads.APPLICATION_ID")
+          meta.set("{" + ns + "}value", "ca-app-pub-3940256099942544~3347511713")
+
           tree.write(manifest, encoding="utf-8", xml_declaration=True)
 
           img = Image.open("icon.png").convert("RGBA")
@@ -69,14 +75,20 @@ jobs:
               img.resize((size, size), Image.Resampling.LANCZOS).save(folder / "offroad_icon.png")
           PY
 
-      - name: Build APK
+      - name: Build APK and AAB
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug bundleRelease
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: OFFROAD-V80-TEST-APK
+          name: OFFROAD-V89-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: OFFROAD-V89-AAB
+          path: android/app/build/outputs/bundle/release/app-release.aab

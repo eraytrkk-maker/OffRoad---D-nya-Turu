@@ -1,4 +1,5 @@
-name: OFFROAD APK Build
+
+name: OFFROAD V80 TEST APK Build
 
 on:
   workflow_dispatch:
@@ -24,12 +25,11 @@ jobs:
       - name: Prepare game
         run: |
           mkdir -p www
-          GAME=$(find . -maxdepth 1 -name 'OFFROAD_DUNYA_TURU_V61*.html' -print -quit)
-          test -n "$GAME"
-          cp "$GAME" www/index.html
+          test -f OFFROAD_V80_TEST.html
+          cp OFFROAD_V80_TEST.html www/index.html
           npm init -y
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
-          npx cap init "OFFROAD DÜNYA TURU" "com.ensaroglu.offroad" --web-dir www
+          npx cap init "OFFROAD V80 TEST" "com.ensaroglu.offroad.test" --web-dir www
           npx cap add android
           npx cap sync android
 
@@ -78,5 +78,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: OFFROAD-DUNYA-TURU-V50-APK
+          name: OFFROAD-V80-TEST-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
